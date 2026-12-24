@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cnc3asrjqdbaa"]
+
+[ext_resource type="Script" uid="uid://dciq8xw670b56" path="res://scripts/conductor.gd" id="1_dqjak"]
+[ext_resource type="AudioStream" uid="uid://btfkwa6g4d78l" path="res://assets/music/test-music.mp3" id="1_emm5y"]
+
+[node name="conductor" type="AudioStreamPlayer2D" unique_id=1866341828]
+stream = ExtResource("1_emm5y")
+script = ExtResource("1_dqjak")
+bpm = 160.0
