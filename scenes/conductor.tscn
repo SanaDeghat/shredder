@@ -7,3 +7,6 @@
 stream = ExtResource("1_emm5y")
 script = ExtResource("1_dqjak")
 bpm = 160.0
+measures = null
+
+[node name="StartTimer" type="Timer" parent="." unique_id=137107453]
