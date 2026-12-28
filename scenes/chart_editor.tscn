@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://r4kqqs3hhu4m"]
+
+[ext_resource type="Script" uid="uid://cw7veak2qvwoj" path="res://scripts/chart_editor.gd" id="1_f4nd4"]
+
+[node name="chart_editor" type="Control" unique_id=629491464]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f4nd4")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=497447681]
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=1857447610]
+oversampling_override = 1.0
+title = "Open a File"
+position = Vector2i(0, 36)
+visible = true
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.mp3", "*.ogg", "*.tres")
+
+[node name="toolbar" type="HBoxContainer" parent="." unique_id=1967144231]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="load" type="Button" parent="toolbar" unique_id=26750222]
+layout_mode = 2
+text = "Load"
+
+[node name="play" type="Button" parent="toolbar" unique_id=1803305661]
+layout_mode = 2
+text = "Play"
+
+[node name="bpm" type="SpinBox" parent="toolbar" unique_id=1602892607]
+layout_mode = 2
+max_value = 300.0
+
+[node name="beatLabel" type="Label" parent="toolbar" unique_id=1325003968]
+layout_mode = 2
+
+[connection signal="file_selected" from="FileDialog" to="." method="_on_file_dialog_file_selected"]
+[connection signal="pressed" from="toolbar/load" to="." method="_on_load_pressed"]
+[connection signal="pressed" from="toolbar/play" to="." method="_on_play_pressed"]

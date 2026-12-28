@@ -62,7 +62,6 @@ func _on_start_timer_timeout():
 	if song_position_in_beats < beats_before_start - 1:
 		start_timer.start()
 	elif song_position_in_beats == beats_before_start - 1:
-		#last beat before the song: start a bit early to make up for audio delay
 		start_timer.wait_time = start_timer.wait_time - (AudioServer.get_time_to_next_mix() + AudioServer.get_output_latency())
 		start_timer.start()
 	else:

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="songData" format=3 uid="uid://cowodmxvksogt"]
+
+[ext_resource type="Script" uid="uid://bb40tf02xb06n" path="res://scripts/song_data.gd" id="1_meu0h"]
+[ext_resource type="AudioStream" uid="uid://l836h7y8o554" path="res://assets/music/i_me_myself.mp3" id="1_u8j6e"]
+
+[resource]
+script = ExtResource("1_meu0h")
+title = "i_me_myself"
+music = ExtResource("1_u8j6e")
+bpm = 172
+metadata/_custom_type_script = "uid://bb40tf02xb06n"
