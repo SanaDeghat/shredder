@@ -25,7 +25,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				_reset()
 			else:
 				get_parent().increment_score(0)
-				current_note.destroy(0)
 		if event.is_action_pressed(input):
 			frame=1
 		elif event.is_action_released(input):
@@ -54,11 +53,16 @@ func _on_ok_area_entered(area: Area2D) -> void:
 		current_note=area
 
 func _on_ok_area_exited(area: Area2D) -> void:
-	if area.is_in_group("note"):
+	#only if it's still the current note (a hit note leaves a moment later)
+	if area == current_note:
 		ok=false
 		current_note=null
 		
-		
-
 func _on_push_timer_timeout() -> void:
-	pass # Replace with function body.
+	frame=0
+
+func _reset():
+	current_note=null
+	perfect = false
+	good = false
+	ok = false

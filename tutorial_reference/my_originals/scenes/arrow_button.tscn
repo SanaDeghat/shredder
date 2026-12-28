@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cslx2lqyyh54a"]
+
+[ext_resource type="Texture2D" uid="uid://jdy1pcjle2xl" path="res://assets/sprites/arrows/temp1.jpg" id="1_epv2a"]
+[ext_resource type="Texture2D" uid="uid://bx62tyv8ps0v6" path="res://assets/sprites/arrows/temp2.jpg" id="2_37j2e"]
+[ext_resource type="Script" uid="uid://fbc101knl24r" path="res://scripts/arrow_button.gd" id="3_nh6xg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jwyms"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_epv2a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_37j2e")
+}],
+"loop": 0,
+"name": &"Hollow",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jwyms"]
+size = Vector2(82, 189)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7h3en"]
+size = Vector2(74, 132)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jvbse"]
+size = Vector2(69, 79)
+
+[node name="ArrowButton" type="AnimatedSprite2D" unique_id=1243217853]
+sprite_frames = SubResource("SpriteFrames_jwyms")
+animation = &"Hollow"
+script = ExtResource("3_nh6xg")
+
+[node name="okArea" type="Area2D" parent="." unique_id=1484126408]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="okArea" unique_id=680019023]
+position = Vector2(1, 8.5)
+shape = SubResource("RectangleShape2D_jwyms")
+
+[node name="goodArea" type="Area2D" parent="." unique_id=1772690649]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="goodArea" unique_id=1406186880]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_7h3en")
+
+[node name="perfectArea" type="Area2D" parent="." unique_id=552922325]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="perfectArea" unique_id=1904724007]
+position = Vector2(-1.5, 3.5)
+shape = SubResource("RectangleShape2D_jvbse")
+
+[node name="pushTimer" type="Timer" parent="." unique_id=1957749890]
+wait_time = 0.05
+
+[connection signal="area_entered" from="okArea" to="." method="_on_ok_area_entered"]
+[connection signal="area_exited" from="okArea" to="." method="_on_ok_area_exited"]
+[connection signal="area_entered" from="goodArea" to="." method="_on_good_area_entered"]
+[connection signal="area_exited" from="goodArea" to="." method="_on_good_area_exited"]
+[connection signal="area_entered" from="perfectArea" to="." method="_on_perfect_area_entered"]
+[connection signal="area_exited" from="perfectArea" to="." method="_on_perfect_area_exited"]
+[connection signal="timeout" from="pushTimer" to="." method="_on_push_timer_timeout"]

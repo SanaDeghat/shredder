@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://imaibsa88uu6"]
+
+[ext_resource type="Script" uid="uid://tp8ep14s8snu" path="res://scripts/note.gd" id="1_t3yvt"]
+
+[node name="note" type="Area2D" unique_id=279970168]
+script = ExtResource("1_t3yvt")
+
+[node name="animatedSprites" type="AnimatedSprite2D" parent="." unique_id=302562809]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1443244819]
+
+[node name="Label" type="Label" parent="Node2D" unique_id=1493431592]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1501330670]
+
+[node name="Timer" type="Timer" parent="." unique_id=889325356]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

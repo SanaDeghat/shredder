@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dj02nd667jxvy"]
+
+[ext_resource type="Script" uid="uid://cooi5mvd4evtm" path="res://scripts/test_scene.gd" id="1_j8ivh"]
+[ext_resource type="PackedScene" uid="uid://cnc3asrjqdbaa" path="res://scenes/conductor.tscn" id="2_nd71p"]
+
+[node name="Test scene" type="Node2D" unique_id=1303144868]
+script = ExtResource("1_j8ivh")
+
+[node name="conductor" parent="." unique_id=1866341828 instance=ExtResource("2_nd71p")]

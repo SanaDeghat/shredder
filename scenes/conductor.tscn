@@ -3,10 +3,12 @@
 [ext_resource type="Script" uid="uid://dciq8xw670b56" path="res://scripts/conductor.gd" id="1_dqjak"]
 [ext_resource type="AudioStream" uid="uid://btfkwa6g4d78l" path="res://assets/music/test-music.mp3" id="1_emm5y"]
 
-[node name="conductor" type="AudioStreamPlayer2D" unique_id=1866341828]
+[node name="conductor" type="AudioStreamPlayer" unique_id=1866341828]
 stream = ExtResource("1_emm5y")
 script = ExtResource("1_dqjak")
 bpm = 160.0
-measures = null
 
 [node name="StartTimer" type="Timer" parent="." unique_id=137107453]
+one_shot = true
+
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]

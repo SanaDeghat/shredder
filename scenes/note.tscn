@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://imaibsa88uu6"]
+
+[ext_resource type="Script" uid="uid://tp8ep14s8snu" path="res://scripts/note.gd" id="1_t3yvt"]
+[ext_resource type="SpriteFrames" path="res://assets/frames/note_frames.tres" id="frames"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tutorial/particles/star.png" id="star"]
+[ext_resource type="FontFile" path="res://assets/fonts/HeartbitXX2Px.ttf" id="font"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(8, 8)
+
+[node name="note" type="Area2D" unique_id=279970168 groups=["note"]]
+script = ExtResource("1_t3yvt")
+
+[node name="animatedSprites" type="AnimatedSprite2D" parent="." unique_id=302562809]
+sprite_frames = ExtResource("frames")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("shape")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1443244819]
+
+[node name="Label" type="Label" parent="Node2D" unique_id=1493431592]
+offset_left = -24.0
+offset_top = -8.0
+offset_right = 24.0
+offset_bottom = 6.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1501330670]
+emitting = false
+amount = 16
+texture = ExtResource("star")
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.8
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+linear_accel_min = -100.0
+linear_accel_max = -100.0
+
+[node name="Timer" type="Timer" parent="." unique_id=889325356]
+wait_time = 0.3
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
